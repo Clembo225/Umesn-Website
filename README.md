@@ -22,8 +22,8 @@ Plain static site (HTML, CSS, a little JS). No build step. Deployed to GitHub Pa
   The scrolling hazard-tape text is the `ticker` block in `index.html`.
 - **Tracks:** everything is in `assets/js/tracks.js`: title, cover, mp3, Spotify and YouTube links.
   Covers go in `assets/img/covers/` (square), mp3s in `assets/audio/`.
-- **Member photos (still placeholders):** `assets/img/members/member-1.svg` to `member-4.svg`
-  (portrait, 4:5). If you use .jpg files, change the paths in `bio.html`. Names, roles and bios are
+- **Member photos:** `assets/img/members/max.jpg`, `zachi.jpg`, `peter.jpg`, `clemens.jpg`, shown uncropped at their own aspect ratio
+  (currently 16:9). Names, roles and bios are
   in `bio.html` too.
 - **Apologies:** edit the `<li class="apology">` items in `apologies.html`.
 - **Colors and fonts:** the `:root` variables at the top of `assets/css/style.css`.
