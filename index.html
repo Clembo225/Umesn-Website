@@ -1,57 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <title>Umesn Offiziell</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Umesn</title>
+  <meta name="description" content="Umesn — the official website.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta property="og:title" content="Umesn">
+  <meta property="og:description" content="Umesn — the official website.">
+  <meta property="og:image" content="https://ume.sn/assets/img/logo.svg">
+  <meta property="og:url" content="https://ume.sn/">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <canvas id="noise"></canvas>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Umesn home"><img src="assets/img/logo.svg" alt="Umesn"></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="bio.html">Bio</a>
+      <a href="tracks.html">Tracks</a>
+      <a href="apologies.html">Apologies</a>
+    </nav>
+  </header>
 
-  <div class="xp-box">
-    <div class="xp-titlebar">
-      <span>Umesn Sicherheitskonzept</span>
-      <button class="xp-close">X</button>
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 class="sr-only" style="position:absolute;left:-9999px">Umesn</h1>
+        <img class="hero-logo" src="assets/img/logo.svg" alt="Umesn">
+        <p class="hero-tag">Placeholder tagline &middot; New single out now</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tracks.html">Listen</a>
+          <a class="btn btn-ghost" href="bio.html">Who we are</a>
+        </div>
+      </div>
+      <span class="scroll-hint">ume.sn</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span data-year></span> Umesn</span>
+    <div class="socials">
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div class="xp-content">
-      <p>Passwöat:</p>
-      <input type="password" id="password">
-      <button onclick="checkPassword()">OK</button>
-      <p id="error-msg" class="error-message"></p>
-    </div>
-  </div>
-
-  <div id="success-msg">Freilewoll Passwöat, a Kennwort hunne ingeibn gemisst!</div>
-
-  <!-- VIDEO CONTAINER -->
-  <div id="video-wrapper">
-    <div id="video-container">
-      <video
-        id="trailer-video"
-        loop
-        muted
-        playsinline
-        preload="auto"
-      >
-        <source src="Trailer.mp4" type="video/mp4">
-      </video>
-    </div>
-
-  <!-- Message above the video -->
-    <div id="video-message">
-      Neuer Umesn-Hit in 16. Jänner ze Mittoge umma, ibrol wos Musik zen liesnen gib!
-    </div>
-
-  <!-- Message below the video -->
-    <div id="video-message-bot">
-      
-    </div>
-  </div>
-
-  <script src="noise.js"></script>
-  <script src="xp.js"></script>
+  </footer>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
-
