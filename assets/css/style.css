@@ -190,10 +190,8 @@ body::after {
   width: min(620px, 86vw);
   margin: 0 auto;
   filter: drop-shadow(4px 4px 0 #000) drop-shadow(0 0 40px rgba(237,28,36,.45));
-  animation: slam .7s cubic-bezier(.2,1.6,.4,1) both, wobble 4s 1s ease-in-out infinite;
+  /* static: no entrance or wobble animation */
 }
-@keyframes slam { from { opacity: 0; transform: scale(2.2) rotate(-12deg); } to { opacity: 1; transform: none; } }
-@keyframes wobble { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg) translateY(-4px); } }
 .hero-tag {
   display: inline-block;
   margin: 26px 0 34px;
