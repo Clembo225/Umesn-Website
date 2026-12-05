@@ -153,22 +153,29 @@ body::after {
   padding: 120px 24px 120px;
 }
 .hero-bg {
-  position: absolute; inset: -4%;
-  background: url("../img/hero.jpg") center / cover no-repeat;
-  filter: grayscale(1) contrast(1.4) brightness(.55);
-  animation: shake 9s steps(1) infinite;
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(38% 48% at 25% 35%, rgba(237,28,36,.85), transparent 70%),
+    radial-gradient(32% 42% at 75% 68%, rgba(255,122,26,.45), transparent 70%),
+    radial-gradient(45% 55% at 62% 18%, rgba(140,10,30,.8), transparent 70%),
+    var(--bg);
+  filter: blur(30px) saturate(130%);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+/* To use a band photo instead (one without the logo on it), drop it in as assets/img/hero.jpg and
+   replace the background above with:  url("../img/hero.jpg") center / cover no-repeat;
+   plus  filter: grayscale(1) contrast(1.4) brightness(.55);  and  inset: -4%;  */
+@keyframes drift {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate(4%, -3%) rotate(8deg) scale(1.08); }
+  100% { transform: translate(-3%, 4%) rotate(-6deg) scale(1.02); }
 }
 /* red photocopy tint + halftone dots */
-.hero-bg::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(rgba(0,0,0,.55) 1px, transparent 1.6px) 0 0 / 5px 5px,
-    linear-gradient(135deg, rgba(237,28,36,.75), rgba(90,0,8,.85));
-  mix-blend-mode: multiply;
-}
+
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background:
+    radial-gradient(rgba(0,0,0,.6) 1.1px, transparent 1.7px) 0 0 / 5px 5px,
     repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px),
     radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.85) 100%);
 }
@@ -495,6 +502,7 @@ body.has-player { padding-bottom: 110px; }
 }
 .apology h3 { font-size: 28px; }
 .apology p { grid-column: 2 / -1; margin: 6px 0 0; }
+.apology p:empty { display: none; }
 .apology .tag {
   font-family: var(--font-display);
   font-size: 15px; text-transform: uppercase;
@@ -507,7 +515,7 @@ body.has-player { padding-bottom: 110px; }
 }
 /* "SORRY" stamp on hover */
 .apology::after {
-  content: "SORRY!";
+  content: "Entschuldigung!";
   position: absolute; right: 22%; top: 50%;
   font-family: var(--font-display); font-size: 46px;
   color: var(--accent);
