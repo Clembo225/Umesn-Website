@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Cover placeholder 5">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fd1a5"/><stop offset="1" stop-color="#052620"/></linearGradient></defs>
-  <rect width="600" height="600" fill="url(#g)"/>
-  <circle cx="300" cy="300" r="170" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
-  <circle cx="300" cy="300" r="110" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-  <circle cx="300" cy="300" r="14" fill="#fff" fill-opacity=".5"/>
-  <text x="40" y="560" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#fff" fill-opacity=".9">TRACK 5</text>
-  <text x="40" y="70" font-family="Arial, sans-serif" font-size="20" fill="#fff" fill-opacity=".55" letter-spacing="6">UMESN</text>
-</svg>

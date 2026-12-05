@@ -38,16 +38,100 @@
       });
     };
 
-    var player = new Audio();
-    var current = null;
+    var audio = new Audio();
+    audio.preload = "metadata";
+    var current = null;   // { fig, track }
 
-    function setPlaying(fig, playing) {
-      var btn = fig.querySelector(".play");
-      fig.classList.toggle("is-playing", playing);
-      btn.innerHTML = playing ? ICON.pause : ICON.play;
-      btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + fig.dataset.title);
+    /* Player bar (play/pause, seek slider, times, links) */
+    var bar = document.createElement("div");
+    bar.className = "player";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Player");
+    bar.innerHTML =
+      '<img class="player-cover" src="" alt="">' +
+      '<button class="player-toggle" type="button" aria-label="Pause">' + ICON.pause + "</button>" +
+      '<div class="player-main">' +
+        '<div class="player-title"></div>' +
+        '<div class="player-seek">' +
+          '<time class="player-cur">0:00</time>' +
+          '<input class="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek">' +
+          '<time class="player-dur">0:00</time>' +
+        "</div>" +
+      "</div>" +
+      '<div class="player-links"></div>' +
+      '<button class="player-close" type="button" aria-label="Close player">✕</button>';
+    document.body.appendChild(bar);
+    var barToggle = bar.querySelector(".player-toggle");
+    var seek = bar.querySelector(".seek");
+    var curEl = bar.querySelector(".player-cur");
+    var durEl = bar.querySelector(".player-dur");
+    var seeking = false;
+
+    function fmt(t) {
+      if (!isFinite(t)) t = 0;
+      var m = Math.floor(t / 60), s = Math.floor(t % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
     }
-    player.addEventListener("ended", function () { if (current) setPlaying(current, false); current = null; });
+    function paintSeek() {
+      var max = parseFloat(seek.max) || 0;
+      seek.style.setProperty("--p", (max ? (seek.value / max) * 100 : 0) + "%");
+    }
+    function sync() {
+      var playing = !audio.paused;
+      barToggle.innerHTML = playing ? ICON.pause : ICON.play;
+      barToggle.setAttribute("aria-label", playing ? "Pause" : "Play");
+      document.querySelectorAll(".track").forEach(function (f) {
+        var on = current && f === current.fig && playing;
+        f.classList.toggle("is-playing", !!on);
+        var b = f.querySelector(".play");
+        b.innerHTML = on ? ICON.pause : ICON.play;
+        b.setAttribute("aria-label", (on ? "Pause " : "Play ") + f.dataset.title);
+      });
+    }
+    audio.addEventListener("play", sync);
+    audio.addEventListener("pause", sync);
+    audio.addEventListener("ended", sync);
+    audio.addEventListener("loadedmetadata", function () {
+      seek.max = audio.duration || 0;
+      durEl.textContent = fmt(audio.duration);
+      paintSeek();
+    });
+    audio.addEventListener("timeupdate", function () {
+      if (seeking) return;
+      seek.value = audio.currentTime;
+      curEl.textContent = fmt(audio.currentTime);
+      paintSeek();
+    });
+    seek.addEventListener("input", function () {
+      seeking = true;
+      curEl.textContent = fmt(seek.value);
+      paintSeek();
+    });
+    seek.addEventListener("change", function () {
+      audio.currentTime = parseFloat(seek.value);
+      seeking = false;
+    });
+    barToggle.addEventListener("click", function () {
+      if (audio.paused) audio.play(); else audio.pause();
+    });
+    bar.querySelector(".player-close").addEventListener("click", function () {
+      audio.pause();
+      bar.classList.remove("is-open");
+      document.body.classList.remove("has-player");
+    });
+
+    function load(fig, t) {
+      current = { fig: fig, track: t };
+      audio.src = t.audio;
+      seek.value = 0; seek.max = 0; curEl.textContent = "0:00"; durEl.textContent = "0:00"; paintSeek();
+      bar.querySelector(".player-cover").src = t.cover;
+      bar.querySelector(".player-title").textContent = t.title;
+      bar.querySelector(".player-links").innerHTML =
+        (t.spotify ? '<a class="icon-btn spotify" href="' + esc(t.spotify) + '" target="_blank" rel="noopener" aria-label="Spotify">' + ICON.spotify + "</a>" : "") +
+        (t.youtube ? '<a class="icon-btn youtube" href="' + esc(t.youtube) + '" target="_blank" rel="noopener" aria-label="YouTube">' + ICON.youtube + "</a>" : "");
+      bar.classList.add("is-open");
+      document.body.classList.add("has-player");
+    }
 
     window.UMESN_TRACKS.forEach(function (t) {
       var fig = document.createElement("figure");
@@ -73,16 +157,8 @@
       if (!t.audio && !t.spotify) play.classList.add("is-disabled");
       play.addEventListener("click", function () {
         if (!t.audio) { window.open(t.spotify, "_blank", "noopener"); return; }
-        if (current === fig) {
-          if (player.paused) { player.play(); setPlaying(fig, true); }
-          else { player.pause(); setPlaying(fig, false); }
-          return;
-        }
-        if (current) setPlaying(current, false);
-        current = fig;
-        player.src = t.audio;
-        player.play();
-        setPlaying(fig, true);
+        if (!current || current.fig !== fig) load(fig, t);
+        if (audio.paused) audio.play(); else audio.pause();
       });
       grid.appendChild(fig);
     });
